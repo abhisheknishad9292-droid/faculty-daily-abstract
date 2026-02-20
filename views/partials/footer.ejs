@@ -1,0 +1,9 @@
+
+<footer style="margin-top: 40px; background: #222; color: #fff; padding: 20px 0; text-align: center;">
+	<div class="container">
+		<span>&copy; <%= new Date().getFullYear() %> Buddha Institute of Technology, GIDA, Gorakhpur</span>
+		<% if (user && user.role === 'admin') { %>
+			| <a href="/admin" style="color: #ffc107;">Admin Panel</a>
+		<% } %>
+	</div>
+</footer>

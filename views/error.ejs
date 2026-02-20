@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Faculty Daily Abstract</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Buddha Institute of Technology, GIDA, Gorakhpur</h1>
+                    <p>Department of INFORMATION TECHNOLOGY</p>
+                </div>
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <div class="user-info">
+                        <span>Welcome, <%= user.name %></span>
+                        <a href="/dashboard" class="btn">Dashboard</a>
+                        <a href="/logout" class="btn btn-danger">Logout</a>
+                    </div>
+                <% } else { %>
+                    <div class="user-info">
+                        <a href="/login" class="btn">Login</a>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Error</h2>
+            <div class="alert alert-danger">
+                <strong>Oops! Something went wrong.</strong>
+                <p><%= typeof error !== 'undefined' ? error : 'Unknown error occurred' %></p>
+            </div>
+            <% if (typeof user !== 'undefined' && user) { %>
+                <a href="/dashboard" class="btn">Return to Dashboard</a>
+            <% } else { %>
+                <a href="/login" class="btn">Return to Login</a>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
